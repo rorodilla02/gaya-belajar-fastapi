@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kuesioner Gaya Belajar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#68B3C8',
+                        softblue: '#E5F6FB', // Tambahkan warna ini untuk gradasi
+                        darkgray: '#4B5563',
+                        lightgray: '#F5F5F5', // Untuk latar belakang card yang lebih lembut
+                        selected_option: '#68B3C8', // Warna baru untuk opsi yang dipilih
+                        border_option: '#A0D8EB', // Warna border untuk opsi
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            background: linear-gradient(180deg, #E5F6FB 40%, white 100%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            overflow: auto;
+        }
+    </style>
+</head>
+
+<body class="font-poppins min-h-screen flex items-center justify-center px-4 py-10">
+
+    <div class="w-full max-w-xl md:max-w-3xl lg:max-w-4xl bg-white border border-gray-200 rounded-xl px-6 py-8 shadow-xl relative overflow-hidden">
+        
+        <div class="absolute top-[-50px] left-[-50px] w-32 h-32 bg-primary opacity-10 rounded-full z-0 hidden md:block"></div>
+        <div class="absolute bottom-[-50px] right-[-50px] w-48 h-48 bg-softblue opacity-20 rounded-full z-0 hidden md:block"></div>
+
+        <div class="relative z-10">
+            <div class="flex justify-between items-center mb-2">
+                <p id="progressText" class="text-sm md:text-base font-semibold text-gray-700">Soal 1 dari 10</p>
+            </div>
+
+            <div class="flex justify-center mb-4 mt-2">
+                <img src="/static/img/question.gif" alt="question" class="w-16 h-16 md:w-20 md:h-20">
+            </div>
+
+            <form method="POST" action="/kuesioner" id="kuesionerForm">
+                {% for soal in soal_list %}
+                <div class="soal hidden" id="soal-{{ loop.index }}">
+                    <p class="text-center text-lg md:text-xl font-semibold text-gray-800 mb-6 leading-relaxed">{{ soal.pertanyaan }}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
+                        {% for kode, teks in soal.pilihan.items() %}
+                        <button type="button" onclick="pilih('{{ soal.id }}','{{ kode }}', this)" class="btn-option" data-soal-id="{{ soal.id }}" data-value="{{ kode }}">
+                            {{ teks }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="{{ soal.id }}" id="{{ soal.id }}" required />
+                </div>
+                {% endfor %}
+
+                <div class="flex justify-between items-center mt-8">
+                    <button type="button" onclick="prevSoal()" id="prevBtn" class="bg-darkgray text-white text-sm md:text-base px-5 py-2 rounded-full hidden hover:bg-gray-700 transition">
+                        Kembali
+                    </button>
+                    <div class="w-full text-right">
+                        <button type="button" onclick="nextSoal()" id="nextBtn" class="bg-primary text-white font-semibold px-6 py-2 rounded-full hover:bg-[#5ba4b8] transition">
+                            Selanjutnya
+                        </button>
+                        <button type="submit" id="submitBtn" class="bg-primary text-white font-semibold px-6 py-2 rounded-full hidden hover:bg-[#5ba4b8] transition">
+                            Lihat Hasil
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="mt-10">
+                    <div class="flex justify-between items-center mb-2">
+                        <span id="progressPercent" class="text-sm font-semibold text-gray-800">0%</span>
+                        <span class="text-sm text-gray-500">Selesaikan kuesioner untuk mendapatkan hasil!</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2">
+                        <div id="progressBar" class="bg-primary h-2 rounded-full transition-all duration-300 ease-in-out" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

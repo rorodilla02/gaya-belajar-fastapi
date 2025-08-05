@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venv/
+.venv/
+
+# Files model yang besar
+*.joblib
+
+# File konfigurasi yang sensitif
+.env

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hasil Gaya Belajar</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              primary: '#68B3C8',
+              softblue: '#E5F6FB',
+              graybg: '#F5F5F5',
+              dark: '#222',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background: linear-gradient(180deg, #e5f6fb 40%, white 100%);
+        background-repeat: no-repeat;
+        background-size: cover;
+        overflow: auto; /* Pastikan bisa di-scroll */
+      }
+      .deskripsi-justified {
+        text-align: justify;
+      }
+      
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+      }
+
+      .avoid-page-break {
+        page-break-inside: avoid;
+      }
+
+      /* Gaya untuk pop-up modal */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .modal-content {
+        background-color: white;
+        padding: 2.5rem; /* p-10 */
+        border-radius: 1rem; /* rounded-xl */
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); /* shadow-lg */
+        width: 90%;
+        max-width: 500px;
+        transform: translateY(-20px);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    </style><script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  </head>
+
+  <body class="font-poppins min-h-screen flex items-center justify-center px-4 py-10">
+    <div id="contentToPrint" class="w-full max-w-5xl text-center">
+
+      <img src="/static/img/confetti.png" alt="Celebrate" class="w-14 mx-auto mb-3" />
+      <h1 class="text-xl md:text-2xl font-bold text-dark avoid-page-break">SELAMAT KAMU TELAH BERHASIL<br />MENYELESAIKAN KUISNYA!!!</h1>
+      <p class="text-sm text-gray-600 mt-3">Berdasarkan jawaban yang kamu berikan, gaya belajarmu adalah:</p>
+
+      <div class="my-6 avoid-page-break">
+        <img src="/static/img/{{ icon }}" alt="{{ gaya }}" class="w-14 mx-auto mb-3" />
+        <h2 class="text-xl font-bold text-primary">{{ gaya }}</h2>
+      </div>
+
+      <div class="bg-gray-100 rounded-2xl p-5 text-left shadow mb-5 avoid-page-break">
+        <h3 class="text-base font-semibold text-gray-800 mb-2">Tentang Gaya Belajar {{ gaya }}</h3>
+        <p class="text-sm text-gray-700 leading-relaxed deskripsi-justified">{{ deskripsi }}</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 text-left shadow mb-8 avoid-page-break">
+        <h3 class="text-base font-semibold text-gray-800 mb-3">💡 Tips Belajar</h3>
+        <ul class="list-disc text-sm text-gray-700 pl-5 space-y-1">
+          {% for r in recommendation %}
+          <li>{{ r }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-3 text-sm font-medium no-print avoid-page-break"> 
+        <div class="flex flex-col sm:flex-row justify-center gap-3"> 
+          <a href="#" id="downloadImgBtn" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-[#5ba4b8] transition">
+            Unduh Hasil
+          </a>
+          <a href="#" id="shareLinkBtn" class="bg-gray-200 text-gray-800 px-6 py-2 rounded-full hover:bg-gray-300 transition">
+            Sebarkan Tautan
+          </a>
+        </div>
+        <a href="/" class="bg-white border-2 border-gray-400 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-100 transition mt-3 max-w-xs w-full mx-auto text-center">
+          Ulangi Tes Gaya Belajar
+        </a>
+      </div>
+    </div>
+
+    <div id="shareModal" class="modal-overlay hidden">
+        <div class="modal-content text-center">
+            <h3 class="text-xl font-bold text-dark mb-6">Bagikan Hasil Gayamu!</h3>
+            
+            <div class="mb-6">
+                <input type="text" id="shareUrlInput" class="w-full p-3 border border-gray-300 rounded-lg text-sm text-gray-700 bg-gray-100" readonly />
+                <button id="copyLinkBtn" class="mt-3 bg-primary text-white px-5 py-2 rounded-full hover:bg-[#5ba4b8] transition text-sm">
+                    Salin Tautan Web
+                </button>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-4">Atau bagikan langsung ke media sosial:</p>
+
+            <div class="flex justify-center gap-4 flex-wrap mb-6">
+                <button class="share-btn flex flex-col items-center text-gray-700 text-xs" data-platform="facebook">
+                    <img src="/static/img/social_icons/facebook.png" alt="Facebook" class="w-10 h-10 mb-1" onerror="this.src='/static/img/social_icons/default_placeholder.png';" /> Facebook
+                </button>
+                <button class="share-btn flex flex-col items-center text-gray-700 text-xs" data-platform="x"> 
+                    <img src="/static/img/social_icons/twitter.png" alt="X" class="w-10 h-10 mb-1" onerror="this.src='/static/img/social_icons/default_placeholder.png';" /> 
+                    X
+                </button>
+                <button class="share-btn flex flex-col items-center text-gray-700 text-xs" data-platform="whatsapp">
+                    <img src="/static/img/social_icons/whatsapp.png" alt="WhatsApp" class="w-10 h-10 mb-1" onerror="this.src='/static/img/social_icons/default_placeholder.png';" />
+                    WhatsApp
+                </button>
+                <button class="share-btn flex flex-col items-center text-gray-700 text-xs" data-platform="telegram">
+                    <img src="/static/img/social_icons/telegram.png" alt="Telegram" class="w-10 h-10 mb-1" onerror="this.src='https://via.placeholder.com/40/0088CC/ffffff?text=TG';" /> Telegram
+                </button>
+                <button class="share-btn flex flex-col items-center text-gray-700 text-xs" data-platform="instagram-info">
+                    <img src="/static/img/social_icons/instagram.png" alt="Instagram" class="w-10 h-10 mb-1" onerror="this.src='/static/img/social_icons/default_placeholder.png';" />
+                    Instagram
+                </button>
+                <button class="share-btn flex flex-col items-center text-gray-700 text-xs" data-platform="tiktok-info">
+                    <img src="/static/img/social_icons/tiktok.png" alt="TikTok" class="w-10 h-10 mb-1" onerror="this.src='/static/img/social_icons/default_placeholder.png';" />
+                    TikTok
+                </button>
+            </div>
+
+            <button id="closeModalBtn" class="bg-gray-200 text-gray-800 px-5 py-2 rounded-full hover:bg-gray-300 transition text-sm">
+                Tutup
+            </button>
+        </div>
+    </div>
+    <script src="/static/js/script.js"></script> 
+  </body>
+</html>

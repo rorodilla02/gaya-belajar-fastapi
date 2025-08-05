@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Detail Gaya Belajar</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              primary: '#68B3C8',
+              softblue: '#E5F6FB', // Ini warna background gradien atas
+              graybg: '#F5F5F5',
+              dark: '#222',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background: linear-gradient(180deg, #e5f6fb 40%, white 100%);
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      /* Styling untuk ikon placeholder jika belum ada gambar */
+      .icon-placeholder {
+        width: 60px; /* Ukuran ikon */
+        height: 60px;
+        background-color: #68B3C8; /* Warna background ikon */
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        margin: 0 auto 1rem;
+      }
+    </style>
+  </head>
+
+  <body class="font-poppins min-h-screen flex flex-col items-center justify-center px-4 py-10 relative">
+
+    <div class="absolute top-0 left-0 w-48 h-48 bg-primary opacity-20 rounded-full -translate-x-1/2 -translate-y-1/2 z-0"></div>
+    <div class="absolute top-1/4 right-0 w-32 h-32 bg-softblue opacity-50 rounded-full translate-x-1/2 -translate-y-1/2 z-0"></div>
+    
+    <img src="/static/img/brainstorming.png" alt="Orang berpikir" class="w-48 mx-auto mb-10" />
+    <div class="w-full max-w-6xl text-center z-10"> <h1 class="text-xl md:text-3xl font-bold text-dark mt-8 mb-4">Apa itu gaya belajar?</h1>
+      <p class="text-sm md:text-base lg:text-lg text-gray-700 leading-relaxed max-w-3xl mx-auto mb-10 px-4">
+        Gaya belajar adalah pendekatan atau cara unik yang digunakan individu untuk menyerap, mengolah, dan memahami informasi baru secara efektif. Memahami gaya belajarmu dapat membantumu menemukan metode belajar yang paling cocok dan meningkatkan efisiensi proses belajarmu.
+      </p>
+
+      <h2 class="text-xl md:text-2xl font-bold text-primary mb-8 mt-10">JENIS - JENIS GAYA BELAJAR</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-10">
+
+        <a class="bg-white rounded-2xl p-6 shadow-lg flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
+          <img src="/static/img/visual.png" alt="Visual Icon" class="w-16 h-16 mx-auto mb-4" />
+          <h3 class="text-lg font-semibold text-dark mb-2">Visual</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Belajar terbaik dengan melihat gambar, diagram, video, dan tulisan. Mereka suka mencatat dan membuat peta konsep.
+          </p>
+        </a>
+
+        <a class="bg-white rounded-2xl p-6 shadow-lg flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
+          <img src="/static/img/auditory.png" alt="Auditory Icon" class="w-16 h-16 mx-auto mb-4" />
+          <h3 class="text-lg font-semibold text-dark mb-2">Auditori</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Paling baik belajar melalui pendengaran, seperti mendengarkan ceramah, diskusi, dan rekaman audio.
+          </p>
+        </a>
+
+        <a class="bg-white rounded-2xl p-6 shadow-lg flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300">
+          <img src="/static/img/kinesthetic.png" alt="Kinesthetic Icon" class="w-16 h-16 mx-auto mb-4" />
+          <h3 class="text-lg font-semibold text-dark mb-2">Kinestetik</h3>
+          <p class="text-xs text-gray-600 leading-relaxed">
+            Membutuhkan gerakan dan pengalaman fisik. Mereka belajar terbaik dengan praktik langsung, eksperimen, dan aktivitas.
+          </p>
+        </a>
+      </div>
+
+      <h2 class="text-xl md:text-2xl font-bold text-dark mb-8 mt-10">CONTOH GAYA BELAJAR VISUAL</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-10">
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/visual_example_1.jpg" alt="Mempelajari diagram" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Mempelajari sesuatu dengan melihat diagram dan gambar.</p>
+        </div>
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/visual_example_2.jpg" alt="Membuat peta konsep" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Membuat peta konsep atau infografik untuk mengorganisir informasi.</p>
+        </div>
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/visual_example_3.jpg" alt="Membaca dengan highlight" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Membaca materi dengan menggunakan highlight warna pada poin-poin penting.</p>
+        </div>
+      </div>
+
+      <h2 class="text-xl md:text-2xl font-bold text-dark mb-8 mt-10">CONTOH GAYA BELAJAR AUDITORI</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-10">
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/auditory_example_1.jpg" alt="Mendengarkan podcast" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Mendengarkan podcast atau rekaman audio dari materi pelajaran.</p>
+        </div>
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/auditory_example_2.jpeg" alt="Diskusi kelompok" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Melakukan diskusi kelompok untuk bertukar ide secara lisan.</p>
+        </div>
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/auditory_example_3.jpeg" alt="Membaca dengan suara" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Membaca materi dengan suara keras untuk membantu mengingat.</p>
+        </div>
+      </div>
+
+      <h2 class="text-xl md:text-2xl font-bold text-dark mb-8 mt-10">CONTOH GAYA BELAJAR KINESTETIK</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 mb-10">
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/kinesthetic_example_1.jpg" alt="Praktik langsung" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Melakukan praktik langsung atau eksperimen untuk memahami konsep.</p>
+        </div>
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/kinesthetic_example_2.jpg" alt="Menggunakan alat peraga" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Menggunakan alat peraga atau model fisik saat belajar.</p>
+        </div>
+        <div>
+          <div class="relative w-full overflow-hidden rounded-lg shadow-md mb-2" style="padding-top: 66.66%;">
+            <img src="/static/img/kinesthetic_example_3.jpg" alt="Bergerak saat belajar" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <p class="text-xs text-gray-600">Berjalan atau melakukan gerakan fisik sambil menghafal materi.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-3 text-sm font-medium mt-8">
+        <a href="/kuesioner" class="bg-primary text-white text-base font-semibold px-8 py-3 rounded-full hover:bg-[#5ba4b8] transition-colors shadow-lg">
+          Yuk, Mulai Kuesioner!
+        </a>
+        <a href="/" class="bg-gray-200 text-gray-800 text-base font-semibold px-8 py-3 rounded-full hover:bg-gray-300 transition-colors shadow-md">
+          Kembali
+        </a>
+      </div>
+
+
+    </div>
+
+    <div class="absolute bottom-0 right-0 w-60 h-60 bg-softblue opacity-30 rounded-full translate-x-1/2 translate-y-1/2 z-0"></div>
+    <div class="absolute bottom-1/4 left-0 w-24 h-24 bg-primary opacity-15 rounded-full -translate-x-1/2 translate-y-1/2 z-0"></div>
+
+  </body>
+</html>

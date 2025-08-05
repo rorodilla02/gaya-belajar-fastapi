@@ -1,0 +1,79 @@
+.btn-primary {
+  background-color: #68B3C8;
+  color: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #5ba4b8;
+  transform: scale(1.03);
+}
+
+.btn-secondary {
+  background-color: #e2e8f0; /* Tailwind gray-200 */
+  color: #1f2937;            /* Tailwind gray-800 */
+  padding: 0.5rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:hover {
+  background-color: #cbd5e1; /* Tailwind gray-300 */
+  transform: scale(1.03);
+}
+
+.popup-leave {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: all 0.4s ease-in-out;
+}
+
+.flip-leave {
+  transform: rotateY(90deg);
+  opacity: 0;
+  transition: all 0.5s ease-in-out;
+  transform-origin: left center;
+}
+
+.btn-option {
+  background-color: #e2e8f0; /* Tailwind gray-200 */
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s ease-in-out;
+  text-align: center;
+}
+
+.btn-option:hover {
+  background-color: #cbd5e1; /* Tailwind gray-300 */
+  transform: scale(1.03);
+}
+
+.btn-option.active,
+.btn-option:focus {
+    background-color: #68B3C8;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 0 0 2px #68B3C8;
+}
+
+#progressBar {
+  transition: all 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease;
+}
